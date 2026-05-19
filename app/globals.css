@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+/* ── Telegram CSS variable bridge ── */
+:root {
+  --tg-bg: #0f0f0f;
+  --tg-secondary-bg: #1c1c1e;
+  --tg-text: #ffffff;
+  --tg-hint: #8e8e93;
+  --tg-link: #2ea6ff;
+  --tg-button: #2ea6ff;
+  --tg-button-text: #ffffff;
+  --tg-accent: #ff3b5c;
+  --tg-card: #1c1c1e;
+  --tg-border: rgba(255,255,255,0.08);
+  --tg-gradient-start: #ff3b5c;
+  --tg-gradient-end: #ff6b35;
+
+  /* Spacing */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Override with Telegram's actual theme vars when available */
+body[data-tg-theme] {
+  --tg-bg: var(--tg-theme-bg-color, #0f0f0f);
+  --tg-secondary-bg: var(--tg-theme-secondary-bg-color, #1c1c1e);
+  --tg-text: var(--tg-theme-text-color, #ffffff);
+  --tg-hint: var(--tg-theme-hint-color, #8e8e93);
+  --tg-link: var(--tg-theme-link-color, #2ea6ff);
+  --tg-button: var(--tg-theme-button-color, #2ea6ff);
+  --tg-button-text: var(--tg-theme-button-text-color, #ffffff);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--tg-bg);
+  color: var(--tg-text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior: none;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#__next,
+main {
+  height: 100%;
+}
+
+/* Scrollable areas */
+.scroll-area {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+/* Hide scrollbars */
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* Smooth transitions */
+.page-transition {
+  animation: fadeSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Card swipe animations */
+@keyframes swipeLeft {
+  to {
+    transform: translateX(-150%) rotate(-20deg);
+    opacity: 0;
+  }
+}
+
+@keyframes swipeRight {
+  to {
+    transform: translateX(150%) rotate(20deg);
+    opacity: 0;
+  }
+}
+
+.swipe-left {
+  animation: swipeLeft 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.swipe-right {
+  animation: swipeRight 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, var(--tg-gradient-start), var(--tg-gradient-end));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glass card */
+.glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Bottom nav safe area */
+.bottom-nav {
+  padding-bottom: max(12px, var(--safe-bottom));
+}
+
+/* Pulse animation for match */
+@keyframes matchPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.match-pulse {
+  animation: matchPulse 0.6s ease-in-out 3;
+}
+
+/* Shimmer loading */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.03) 25%,
+    rgba(255,255,255,0.08) 50%,
+    rgba(255,255,255,0.03) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
